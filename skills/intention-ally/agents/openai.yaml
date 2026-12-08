@@ -1,0 +1,6 @@
+interface:
+  display_name: "Intention Ally"
+  short_description: "Review and monitor selected agent chats"
+  default_prompt: "Use $intention-ally to set up a review of this chat and inspect its cited findings."
+policy:
+  allow_implicit_invocation: true

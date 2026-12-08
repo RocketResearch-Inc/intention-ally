@@ -1,0 +1,62 @@
+{
+  "contract": "compair.agent-skill-upgrade.v1",
+  "releases": [
+    {
+      "files": {
+        "SKILL.md": "558e0ef670c1438ea942cc9a8ceb1bfc9832fe781cd354b950b2fe76b02f3f49",
+        "START-HERE.txt": "02b998a54dcfe1ab5849e2547e4b6b7f112e3ab8e8003173d9d6806ca0307c5d",
+        "START.command": "c62b1b9292db46e34be8a34dd3ff2a548c100c12d76aedd0dacf19af02933c97",
+        "START.sh": "8ed2eb1b358c323804dd405ae943b2e9a49415c7b545ddb11d052dd440ffebce",
+        "agents/openai.yaml": "25b2c2d93e78805703b388b61548166d1e00527619bccb154cbd04353011e181",
+        "scripts/install.py": "bc592cc0d36f1a95b019322bd0fbc19db8555a5c21b73c58018fef3dae583631",
+        "scripts/intention-ally.pyz": "6eec174a11778b780a40a45258dff1eacdf377b46c8e4271eb8b09a12b2b25d2"
+      },
+      "package_sha256": "92788bc7d868337d72c5df232467c005c2bbe7f8e7b664862411f67794e432af",
+      "version": "0.2.0"
+    },
+    {
+      "files": {
+        "SKILL.md": "14431840d909b7eddc77aa273dcc9813f4457fe5787fcc59cbefc84237bb5850",
+        "START-HERE.txt": "02b998a54dcfe1ab5849e2547e4b6b7f112e3ab8e8003173d9d6806ca0307c5d",
+        "START.command": "c62b1b9292db46e34be8a34dd3ff2a548c100c12d76aedd0dacf19af02933c97",
+        "START.sh": "8ed2eb1b358c323804dd405ae943b2e9a49415c7b545ddb11d052dd440ffebce",
+        "agents/openai.yaml": "25b2c2d93e78805703b388b61548166d1e00527619bccb154cbd04353011e181",
+        "scripts/install.py": "13da9b2d9246936ec2d07b8c58388cd2182df4a2f1043667b61fe3170f2ad3c1",
+        "scripts/intention-ally.pyz": "26ca919a791a022bb4b740da4d25155fc0610f4c7a91682e3adda9688701018a",
+        "scripts/upgrade-from.json": "e3c2f17f4acd7d72591cb27609c38682b4681c968b062635c7986a60546040ef"
+      },
+      "package_sha256": "fd9cfdab2d385ab6c6d05fa5a167ea63fe7ecb7d79e8a3a6f1fae30072b9de3f",
+      "version": "0.3.0"
+    },
+    {
+      "files": {
+        "SKILL.md": "14431840d909b7eddc77aa273dcc9813f4457fe5787fcc59cbefc84237bb5850",
+        "START-HERE.txt": "02b998a54dcfe1ab5849e2547e4b6b7f112e3ab8e8003173d9d6806ca0307c5d",
+        "START.command": "c62b1b9292db46e34be8a34dd3ff2a548c100c12d76aedd0dacf19af02933c97",
+        "START.sh": "8ed2eb1b358c323804dd405ae943b2e9a49415c7b545ddb11d052dd440ffebce",
+        "agents/openai.yaml": "25b2c2d93e78805703b388b61548166d1e00527619bccb154cbd04353011e181",
+        "scripts/install.py": "13da9b2d9246936ec2d07b8c58388cd2182df4a2f1043667b61fe3170f2ad3c1",
+        "scripts/intention-ally.pyz": "e09370c7c38b852266686605ec961ae6c4b3e9afd3d4c51165fcfdea8afebec2",
+        "scripts/upgrade-from.json": "d04c303cc2d4fa9c3277b32d6d2914119b9449b41e9e4e4d4a2ed3a6b02dca72"
+      },
+      "package_sha256": "516cc0bad728a6efe6693500e41314cb1de5328ec72b6677cc1f01eb99e8ddc0",
+      "version": "0.3.1"
+    },
+    {
+      "version": "0.4.0",
+      "package_sha256": "0cb96c1f08c61b921085fe459ff509733161a3da68cfad9ad888e5e8bed1f517",
+      "files": {
+        "SKILL.md": "c62a2e1a865ac4271abed67af85e943cf7e2d58c24df34379836dbc12c8c910f",
+        "START-HERE.txt": "e9743150e201c8bd7403d10739b8e42d3efe3b320b5d7729305405207defd53d",
+        "START.command": "c62b1b9292db46e34be8a34dd3ff2a548c100c12d76aedd0dacf19af02933c97",
+        "START.sh": "5941775a7ecccdceb4bbd469d427dedfb5b5331653308248673f345b520b70fc",
+        "agents/openai.yaml": "25b2c2d93e78805703b388b61548166d1e00527619bccb154cbd04353011e181",
+        "scripts/bootstrap-macos.sh": "15662c02af10fc61bd09a0b7bd0eca5052180e186efbbdc164243cf4ea041d67",
+        "scripts/bootstrap.py": "a8e41c4ccf13685992c28bd2df76814990bcfff28d1ad421bb7e2b62153586b9",
+        "scripts/install.py": "06964b15a43a3b39abdff7efafd23832bc13cc43cc31abf7d6bc9256736c0a32",
+        "scripts/intention-ally.pyz": "e09370c7c38b852266686605ec961ae6c4b3e9afd3d4c51165fcfdea8afebec2",
+        "scripts/upgrade-from.json": "5c11bc7b66a6430bcd305a353456b35843a8fea72294bed962cea14f0297f1f5"
+      }
+    }
+  ]
+}

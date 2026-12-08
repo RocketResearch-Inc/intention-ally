@@ -1,0 +1,35 @@
+# Local tooling and Python output
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+target/
+build/
+dist/
+
+# Credentials and selected-session state
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.enc
+.compair/
+.intention-ally/
+**/CURRENT.json
+**/PROGRESS.json
+**/RELEASE.json
+**/workbench.json
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.sqlite3-*
+*.jsonl
+*.log
+
+# Product binaries are supplied by the verified official package
+skills/intention-ally/scripts/intention-ally.pyz
+*.zip
+*.tar.gz
+*.dmg
