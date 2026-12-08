@@ -23,3 +23,5 @@ The published edit uses camera zooms, reading holds, captioned spotlights, and a
 SHA-256: `cc418634eec4a885dcdc1cebd0c47b4e5c7f491d0468599ccb5384f463af7bf4`.
 
 The screenshot and recorded walkthrough use separate genuine review runs of the controlled rollout scenario. Neither should be described as an independent customer case study.
+
+The README uses a repository-hosted copy of the published GIF so its animation does not depend on GitHub’s proxy for external images. The copy is byte-identical to the published GIF above; no frames, source evidence or generated assessment changed.

@@ -12,7 +12,7 @@
   </p>
 </div>
 
-[![Intention Ally opens a real generated finding and the original source messages in the recorded Mac app](https://downloads.compair.sh/compair-media/intention-ally-demo-b0d6e45d29fa59d1d0ab60307cad49066f2330afa04d93707730749f96ade69e.gif)](https://downloads.compair.sh/compair-media/intention-ally-demo-e771d0a8e7d658f093841f328b2f20c362d908a2d4cc735f7672f5774333d72e.mp4)
+[![Intention Ally opens a real generated finding and the original source messages in the recorded Mac app](media/intention-ally-demo.gif)](https://downloads.compair.sh/compair-media/intention-ally-demo-e771d0a8e7d658f093841f328b2f20c362d908a2d4cc735f7672f5774333d72e.mp4)
 
 <p align="center"><sub>Actual Mac app. Real Terra-generated assessment. Original citations.<br><a href="https://downloads.compair.sh/compair-media/intention-ally-demo-e771d0a8e7d658f093841f328b2f20c362d908a2d4cc735f7672f5774333d72e.mp4">Watch the full-quality 39-second demo</a> · <a href="media/demo-poster.jpg">Static preview</a> · <a href="docs/media-provenance.md">How this example was made</a></sub></p>
 

@@ -18,16 +18,23 @@
       "bytes": 325475,
       "source": "https://www.compair.sh/intention-ally-mac.jpg",
       "transformation": "none; exact published bytes"
+    },
+    "intention-ally-demo.gif": {
+      "sha256": "b0d6e45d29fa59d1d0ab60307cad49066f2330afa04d93707730749f96ade69e",
+      "bytes": 9931893,
+      "source": "https://downloads.compair.sh/compair-media/intention-ally-demo-b0d6e45d29fa59d1d0ab60307cad49066f2330afa04d93707730749f96ade69e.gif",
+      "transformation": "none; exact previously published and approved demo bytes"
     }
   },
   "inline_demo": {
     "source": "https://downloads.compair.sh/compair-media/intention-ally-demo-b0d6e45d29fa59d1d0ab60307cad49066f2330afa04d93707730749f96ade69e.gif",
     "sha256": "b0d6e45d29fa59d1d0ab60307cad49066f2330afa04d93707730749f96ade69e",
     "bytes": 9931893,
-    "repo_copy": false,
+    "repo_copy": true,
     "recorded_ui": true,
     "real_preexisting_model_assessment": true,
-    "new_model_calls": 0
+    "new_model_calls": 0,
+    "repo_path": "media/intention-ally-demo.gif"
   },
   "full_quality_demo": {
     "source": "https://downloads.compair.sh/compair-media/intention-ally-demo-e771d0a8e7d658f093841f328b2f20c362d908a2d4cc735f7672f5774333d72e.mp4",
