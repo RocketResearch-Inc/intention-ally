@@ -1,6 +1,6 @@
 # Your agent’s notes, in view
 
-**Memory & context preview · December 8, 2026.** Implemented in adapter 0.6.2 and prepared Mac/Ubuntu builds. The [public download manifest](https://www.compair.sh/agent-setup.json) remains the source of truth for delivered versions. This preview is not yet in those public desktop downloads.
+**Memory & context · December 8, 2026.** Available through local setup **0.7.3** and adapter **0.6.2**. Open it from your updated Codex or Claude Code skill/MCP connector. Native Memory buttons are in prepared Mac/Ubuntu desktop updates completing separate delivery checks. The [public download manifest](https://www.compair.sh/agent-setup.json) identifies the delivered versions.
 
 ## One workbench, three views
 

@@ -50,4 +50,4 @@ Agent-adapter upgrades retain recognized prior versions and preserve local confi
 
 Stop active work and close the old app before a manual desktop update. Keep the previous installation for its saved work. Ubuntu preserves existing destinations; choose a fresh folder for an updated manual installation. Automatic state or key migration is not implied.
 
-The [Memory & context preview](release-status.md) is not yet part of the current public download offer.
+[Memory & context](memory-and-context.md) is available from the updated local skill/MCP connector (setup **0.7.3**, adapter **0.6.2**). Native Memory buttons remain part of a separate pending desktop update. [Update the connector](https://www.compair.sh/agent-setup.html#skill-update), then reload your harness to discover its tools.

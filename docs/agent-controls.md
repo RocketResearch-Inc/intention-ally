@@ -22,7 +22,7 @@ The local skill and MCP adapter use the same controller, saved findings and proj
 
 Keys are entered through the app’s protected credential flow. Raw keys are never MCP arguments. Payments and account approvals retain their browser/OS flows. The adapter does not bypass them or start spending during installation.
 
-## Memory & context preview
+## Local Memory & context
 
 Adapter 0.6.2 adds `intention_ally_memories`, with 22 actions:
 
@@ -32,10 +32,10 @@ Adapter 0.6.2 adds `intention_ally_memories`, with 22 actions:
 
 Select a project/profile and exact native session with consent. Generated Codex stores remain read-only. Edit previews use a file hash; conflicts require refreshing rather than overwriting new work. Observer controls affect local context capture, not the paid review controller.
 
-This inventory is implemented in the preview. Public setup/download versions remain separately identified in the [release scope](release-status.md). Upgrades preserve running old adapters; reload the harness to discover newly registered tools.
+These controls are available through local setup **0.7.3** and adapter **0.6.2**. Native Memory buttons remain a separate pending desktop update; see the [release scope](release-status.md). Upgrades preserve running old adapters; reload the harness to discover newly registered tools.
 
 ## Boundaries
 
 Recorded-message review does not intercept or block tool calls. The hosted connector does not install a collector or read local memory remotely. A finding is evidence to inspect, not a permission ruling. Unknown charges and uncertain sends are preserved; Stop is verified through exit and settlement rather than assumed from a button click.
 
-[Agent setup](https://www.compair.sh/agent-setup.html) · [Memory preview](memory-and-context.md) · [Scope and privacy](scope-and-privacy.md)
+[Agent setup](https://www.compair.sh/agent-setup.html) · [Memory & context](memory-and-context.md) · [Scope and privacy](scope-and-privacy.md)

@@ -77,11 +77,11 @@ The released product reviews **recorded main-chat messages**. It does not block 
 
 ## See what stays. Inspect what changes.
 
-**Memory & context · preview.** Bring saved guidance, recorded session state and compaction history into one local view. Inspect supported memory files, preview an edit, and Undo it. Compare summary revisions as tracked additions and deletions, with original messages kept separate from generated context.
+**Memory & context · from your local agent.** Bring saved guidance, recorded session state and compaction history into one local view. Inspect supported memory files, preview an edit, and Undo it. Compare summary revisions as tracked additions and deletions, with original messages kept separate from generated context.
 
 [![Actual Change history view comparing two genuine Claude compaction summaries, with additions and removals](media/memory-history.jpg)](docs/memory-and-context.md)
 
-The preview is implemented in the local skill/MCP adapter and prepared Mac/Ubuntu builds. The public desktop downloads are still the preceding release while final delivery checks finish. Generated Codex memory is read-only; encrypted checkpoints stay opaque. Exact changes do not establish what a model loaded or forgot.
+Available through local setup **0.7.3** and adapter **0.6.2**. Open the workbench from your updated Codex or Claude Code skill/MCP connector. Native Memory & context buttons are in prepared Mac/Ubuntu updates completing separate delivery checks. Generated Codex memory is read-only; encrypted checkpoints stay opaque. Exact changes do not establish what a model loaded or forgot; semantic assessments remain research.
 
 [Explore the memory workbench](docs/memory-and-context.md) · [Agent controls](docs/agent-controls.md) · [Release status](docs/release-status.md)
 
