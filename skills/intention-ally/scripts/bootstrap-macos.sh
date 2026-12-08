@@ -26,7 +26,8 @@ done
 trap '/bin/rmdir "$root/running" 2>/dev/null || true' EXIT
 if [ ! -d "$app" ]; then
  if [ ! -f "$root/RELEASE.json" ]; then
-  /usr/bin/curl --fail --silent --show-error --proto '=https' --max-time 60 --max-filesize 262144 'https://www.compair.sh/agent-setup.json' -o "$root/RELEASE.json.partial"
+  [ ! -e "$root/RELEASE.json.partial" ] && [ ! -L "$root/RELEASE.json.partial" ] || { printf '%s\n' 'Earlier manifest download preserved. Inspect it before resuming; no replacement download started.' >&2; exit 2; }
+  /usr/bin/curl -q --fail --silent --show-error --proto '=https' --user-agent 'Intention-Ally-Bootstrap/1' --header 'Accept-Encoding: identity' --max-time 60 --max-filesize 262144 'https://www.compair.sh/agent-setup.json' -o "$root/RELEASE.json.partial"
   /bin/mv "$root/RELEASE.json.partial" "$root/RELEASE.json"
  fi
  read_field() { /usr/bin/plutil -extract "$1" raw -o - "$root/RELEASE.json"; }
@@ -43,7 +44,8 @@ if [ ! -d "$app" ]; then
  [ "$free" -ge 2400000 ] || { printf '%s\n' 'Free at least 2.3 GiB before installation.' >&2; exit 2; }
  archive="$root/$pin.zip"
  if [ ! -f "$archive" ]; then
-  /usr/bin/curl --fail --silent --show-error --proto '=https' --max-time 180 --max-filesize "$bytes" "$url" -o "$archive.partial"
+  [ ! -e "$archive.partial" ] && [ ! -L "$archive.partial" ] || { printf '%s\n' 'Earlier installer download preserved. Inspect it before resuming; no replacement download started.' >&2; exit 2; }
+  /usr/bin/curl -q --fail --silent --show-error --proto '=https' --user-agent 'Intention-Ally-Bootstrap/1' --header 'Accept-Encoding: identity' --max-time 180 --max-filesize "$bytes" "$url" -o "$archive.partial"
   /bin/mv "$archive.partial" "$archive"
  fi
  [ "$(/usr/bin/stat -f%z "$archive")" = "$bytes" ] || exit 2

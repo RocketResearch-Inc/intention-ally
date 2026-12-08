@@ -57,6 +57,22 @@
         "scripts/intention-ally.pyz": "e09370c7c38b852266686605ec961ae6c4b3e9afd3d4c51165fcfdea8afebec2",
         "scripts/upgrade-from.json": "5c11bc7b66a6430bcd305a353456b35843a8fea72294bed962cea14f0297f1f5"
       }
+    },
+    {
+      "version": "0.7.2",
+      "package_sha256": "24b758087314d7efe130a7db439cefdbe0357cbf2edad6a2984b86d2fb8b5a6f",
+      "files": {
+        "SKILL.md": "6d1dfe7acf61c65192e41c490d97afe28aa1f2976c3d893a2864a3a398787bca",
+        "START.command": "c62b1b9292db46e34be8a34dd3ff2a548c100c12d76aedd0dacf19af02933c97",
+        "START.sh": "5941775a7ecccdceb4bbd469d427dedfb5b5331653308248673f345b520b70fc",
+        "agents/openai.yaml": "25b2c2d93e78805703b388b61548166d1e00527619bccb154cbd04353011e181",
+        "scripts/bootstrap-macos.sh": "15662c02af10fc61bd09a0b7bd0eca5052180e186efbbdc164243cf4ea041d67",
+        "scripts/bootstrap.py": "197ae0530e9993675747d331698294fce5d0dc3ec1e094fa53e7c672910b8e12",
+        "scripts/install.py": "464b53308fbaa932aab381bf7537e1aa0af813e0232b31c7966d1d99a3a0932e",
+        "scripts/intention-ally.pyz": "9e89e74f6bb3169c0448aa3f7a14683c384f0a6e8903dec52cc3d4b1cc8df982",
+        "scripts/launch.py": "82b3f2d6b37f2b99fa6bf3110907e8464b699a86220418026ae04a8805be3183",
+        "scripts/upgrade-from.json": "c8c81fcee9eef8400c56f6ceff89db5c299eb1244e03e3d084162debe88eda37"
+      }
     }
   ]
 }

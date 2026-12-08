@@ -14,11 +14,14 @@ from pathlib import Path, PurePosixPath
 import platform
 import re
 import shutil
+import socket
+import ssl
 import stat
 import subprocess
 import sys
 import tempfile
 import urllib.parse
+import urllib.error
 import urllib.request
 import zipfile
 
@@ -29,6 +32,14 @@ FLOOR = 2 * 1024**3
 
 class Refused(Exception):
     pass
+
+
+class DownloadRefused(Refused):
+    """Allowlisted local recovery context, never a raw network response."""
+    def __init__(self, reason, download, status=None):
+        super().__init__(reason)
+        self.download = download
+        self.http_status = status
 
 
 def need(value, reason):
@@ -105,15 +116,20 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 
 def fetch(url, destination, size=None, pin=None):
     """Use the desktop proxy/CA settings. Never inherit an API credential."""
+    approved_url(url, artifact=pin is not None)
     opener = urllib.request.build_opener(NoRedirect())
     request = urllib.request.Request(url, headers={'Accept-Encoding': 'identity', 'User-Agent': 'Intention-Ally-Bootstrap/1'})
     temporary = physical(destination.with_name(destination.name+'.partial'))
     need(not temporary.exists(), 'bootstrap_partial_download_preserved')
+    download = {'url': url, 'cache_destination': str(destination),
+                'expected_bytes': size, 'expected_sha256': pin}
     try:
         with opener.open(request, timeout=60) as response, temporary.open('xb') as stream:
             temporary.chmod(0o600)
             need(response.status == 200 and response.headers.get('Content-Encoding', 'identity') == 'identity',
                  'bootstrap_download_response_invalid')
+            if response.headers.get('Content-Type', '').split(';', 1)[0].strip().lower() == 'text/html':
+                raise DownloadRefused('bootstrap_download_html_response', download, response.status)
             count = 0; h = hashlib.sha256(); bound = size if size is not None else 256*1024
             while True:
                 block = response.read(min(65536, bound-count+1))
@@ -125,10 +141,55 @@ def fetch(url, destination, size=None, pin=None):
         need(size is None or count == size, 'bootstrap_download_size_invalid')
         need(pin is None or h.hexdigest() == pin, 'bootstrap_download_hash_invalid')
         os.replace(temporary, destination)
+    except urllib.error.HTTPError as error:
+        error.close()
+        reason = ('access_refused' if error.code in {401, 403} else
+                  'not_found' if error.code == 404 else 'rate_limited' if error.code == 429 else
+                  'service_unavailable' if 500 <= error.code <= 599 else 'http_refused')
+        raise DownloadRefused('bootstrap_download_'+reason, download, error.code) from None
+    except urllib.error.URLError as error:
+        reason = ('dns_unavailable' if isinstance(error.reason, socket.gaierror) else
+                  'tls_unconfirmed' if isinstance(error.reason, ssl.SSLError) else
+                  'timed_out' if isinstance(error.reason, TimeoutError) else 'network_unavailable')
+        raise DownloadRefused('bootstrap_download_'+reason, download) from None
+    except ssl.SSLError:
+        raise DownloadRefused('bootstrap_download_tls_unconfirmed', download) from None
+    except TimeoutError:
+        raise DownloadRefused('bootstrap_download_timed_out', download) from None
     except Exception:
         # Retain the partial for diagnosis; do not turn an interruption into a
         # second request or automatically delete an owner's evidence.
         raise
+
+
+def failure_result(error):
+    reason = str(error) if isinstance(error, Refused) else 'bootstrap_setup_needs_attention'
+    next_action = ('Install the Ubuntu desktop libraries libgtk-4-1, libadwaita-1-0 and libsecret-1-0, then resume setup. Administrator permission may be needed.'
+                   if reason == 'bootstrap_ubuntu_desktop_libraries_required' else
+                   'Preserve setup progress. Resolve the reported prerequisite or OS permission, then resume the same setup.')
+    result = {'state': 'setup_needs_attention', 'error': reason, 'next': next_action,
+              'monitoring_started': False, 'provider_calls': 0, 'allowance_changed': False}
+    if isinstance(error, DownloadRefused):
+        result['download'] = error.download
+        result['http_status'] = error.http_status
+        result['automatic_retry_started'] = False
+        if reason in {'bootstrap_download_access_refused', 'bootstrap_download_html_response'}:
+            if error.download['expected_sha256'] is not None:
+                result['next'] = ('The public download was refused by the delivery service. Open the exact download URL below in a normal browser. '
+                    'Keep the downloaded bytes unchanged and save them at cache_destination, then resume this same setup; the published size and SHA-256 '
+                    'will be checked before installation. Preserve any .partial file. If the browser is also refused, contact support with this error code.')
+            else:
+                result['manual_download_page'] = 'https://www.compair.sh/#desktop'
+                result['next'] = ('The public setup manifest could not be retrieved. Open manual_download_page in your browser and use its current '
+                    'desktop package and published checksum, then resume setup after installation. Do not substitute an unverified manifest. '
+                    'Preserve setup progress; no alternate download or installation was started.')
+        elif reason == 'bootstrap_download_dns_unavailable':
+            result['next'] = 'The download host could not be resolved. Check the desktop DNS/HTTPS proxy connection, then resume the same setup. No alternate download or installation was started.'
+        elif reason == 'bootstrap_download_tls_unconfirmed':
+            result['next'] = 'The HTTPS certificate could not be verified. Check the desktop proxy and certificate configuration; keep TLS verification enabled. Preserve setup files and resume after the connection is repaired.'
+        else:
+            result['next'] = 'The download did not complete. Preserve setup progress and any .partial file; inspect that state before resuming. No retry, alternate client or installation was started.'
+    return result
 
 
 def validate_manifest(value, selected):
@@ -375,12 +436,7 @@ def main():
             inspect=args.inspect, harness=args.harness, connect=not args.no_connect)
         print(json.dumps(result, sort_keys=True)); return 0
     except Exception as error:
-        reason = str(error) if isinstance(error, Refused) else 'bootstrap_setup_needs_attention'
-        print(json.dumps({'state':'setup_needs_attention', 'error':reason,
-            'next':('Install the Ubuntu desktop libraries libgtk-4-1, libadwaita-1-0 and libsecret-1-0, then resume setup. Administrator permission may be needed.'
-                    if reason == 'bootstrap_ubuntu_desktop_libraries_required' else
-                    'Preserve setup progress. Resolve the reported prerequisite or OS permission, then resume the same setup.'),
-            'monitoring_started':False, 'provider_calls':0, 'allowance_changed':False})); return 2
+        print(json.dumps(failure_result(error))); return 2
 
 
 if __name__ == '__main__':
