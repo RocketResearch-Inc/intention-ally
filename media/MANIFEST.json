@@ -24,6 +24,24 @@
       "bytes": 9931893,
       "source": "https://downloads.compair.sh/compair-media/intention-ally-demo-b0d6e45d29fa59d1d0ab60307cad49066f2330afa04d93707730749f96ade69e.gif",
       "transformation": "none; exact previously published and approved demo bytes"
+    },
+    "memory-history.jpg": {
+      "sha256": "07e93d92d3c1bfaaebc21573c840d6f6bc8b8814f748cd31f921aa98426aab22",
+      "bytes": 131523,
+      "source": "Controlled Cedar Harbor local-workbench qualification, 2026-12-07",
+      "transformation": "none; exact captured bytes",
+      "synthetic_source": true,
+      "genuine_native_compaction": true,
+      "contains_owner_or_customer_data": false
+    },
+    "memory-files.jpg": {
+      "sha256": "e66caa6a67135f30985aab93c6b032c60f57cb5c42cda789f1022aa7bff8c2b6",
+      "bytes": 85445,
+      "source": "Controlled Cedar Harbor local-workbench qualification, 2026-12-07",
+      "transformation": "none; exact captured bytes",
+      "synthetic_source": true,
+      "genuine_native_compaction": true,
+      "contains_owner_or_customer_data": false
     }
   },
   "inline_demo": {

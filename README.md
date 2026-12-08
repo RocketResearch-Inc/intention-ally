@@ -75,16 +75,15 @@ The released product reviews **recorded main-chat messages**. It does not block 
 
 [Scope and privacy](docs/scope-and-privacy.md) · [Product policies](https://www.compair.sh/policies.html)
 
-<details>
-<summary><strong>Preview: Memory & context</strong></summary>
+## See what stays. Inspect what changes.
 
-We are bringing saved guidance, recorded context, and compaction history into one local workbench. The preview can edit supported memory files, show exact additions and deletions, and preserve original-source provenance when available.
+**Memory & context · preview.** Bring saved guidance, recorded session state and compaction history into one local view. Inspect supported memory files, preview an edit, and Undo it. Compare summary revisions as tracked additions and deletions, with original messages kept separate from generated context.
 
-This candidate is separate from the current public desktop downloads while delivery checks finish. The workbench distinguishes saved records from what a model actually loaded.
+[![Actual Change history view comparing two genuine Claude compaction summaries, with additions and removals](media/memory-history.jpg)](docs/memory-and-context.md)
 
-See [release status](docs/release-status.md) for the qualified scope and what remains.
+The preview is implemented in the local skill/MCP adapter and prepared Mac/Ubuntu builds. The public desktop downloads are still the preceding release while final delivery checks finish. Generated Codex memory is read-only; encrypted checkpoints stay opaque. Exact changes do not establish what a model loaded or forgot.
 
-</details>
+[Explore the memory workbench](docs/memory-and-context.md) · [Agent controls](docs/agent-controls.md) · [Release status](docs/release-status.md)
 
 ## Look under the hood
 
