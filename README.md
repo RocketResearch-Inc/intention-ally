@@ -89,6 +89,8 @@ Available through local setup **0.7.3** and adapter **0.6.2**. Open the workbenc
 
 If you’re still deciding what to build, use RocketResearch’s [GetReqs](https://getreqs.io) to publish requirements, vote on priorities, and compare proposed solutions. You can also [self-host the platform](https://github.com/RocketResearch-Inc/requirements-platform). Bring the agreed requirements into your agent’s instructions so Intention Ally can check the work against them.
 
+[Prepare an editable GetReqs coverage report](docs/getreqs.md) from a downloaded spec and the checks you actually ran.
+
 ## Look under the hood
 
 Explore the [controlled research and examples](https://www.compair.sh/evaluation.html), including misses and tradeoffs. Those benchmark results describe a separate experimental reviewer; see the [scope notes](docs/scope-and-privacy.md).
