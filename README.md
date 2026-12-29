@@ -10,6 +10,7 @@
     &nbsp; · &nbsp;
     <a href="https://www.compair.sh/#desktop">Get the desktop app</a>
   </p>
+  <p><a href="https://getreqs.io/projects/ai-coding-agent-monitor-that-flags-drift-between-instructions-an-4dd851"><img src="https://getreqs.io/projects/ai-coding-agent-monitor-that-flags-drift-between-instructions-an-4dd851/badge.svg" alt="View the Intention Ally specification and accepted solution on GetReqs"></a></p>
 </div>
 
 [![Intention Ally opens a real generated finding and the original source messages in the recorded Mac app](media/intention-ally-demo.gif)](https://downloads.compair.sh/compair-media/intention-ally-demo-e771d0a8e7d658f093841f328b2f20c362d908a2d4cc735f7672f5774333d72e.mp4)
